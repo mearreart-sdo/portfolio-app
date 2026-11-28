@@ -1,4 +1,5 @@
-import { DisplayTitle, Header, PageLayout, SocialLinks, Tagline } from "portfolio-kit";
+import { Header } from "portfolio-kit";
+import styles from "./Home.module.css";
 
 const navLinks = [
   { href: "#projects", label: "Проекты" },
@@ -10,16 +11,45 @@ const socialLinks = [
   { href: "https://www.linkedin.com/", label: "linkedin" },
 ];
 
-const tags = ["brand", "UX/UI", "product design", "web", "mobile"];
+const tags = ["brand", "UX/UI", "product design"];
 
 export function Home() {
   return (
-    <PageLayout
-      header={<Header markSrc="/logo.png" name="I K" links={navLinks} homeHref="/" />}
-      title={<DisplayTitle lines={["Менеджмент", "Артдирекшн", "Дизайн"]} />}
-      social={<SocialLinks arrowSrc="/arrow.png" links={socialLinks} />}
-      tags={<Tagline items={tags} />}
-      visual={<img src="/sfera-hero.png" alt="" />}
-    />
+    <div className={styles.page}>
+      <Header markSrc="/logo.png" name="I K" links={navLinks} homeHref="/" />
+      <main className={styles.stage}>
+        <div className={styles.titleSlot}>
+          <h1 className={styles.title}>
+            <span>Менеджмент</span>
+            <span>Артдирекшн</span>
+            <span>
+              Дизайн
+              <span className={styles.dot} aria-hidden="true" />
+            </span>
+          </h1>
+        </div>
+        <div className={styles.social}>
+          <img className={styles.arrow} src="/arrow.png" width={76} height={68} alt="" />
+          <div className={styles.links}>
+            {socialLinks.map((link) => (
+              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <p className={styles.tags}>
+          {tags.map((tag, index) => (
+            <span key={tag}>
+              {index > 0 ? <span className={styles.sep}>•</span> : null}
+              {tag}
+            </span>
+          ))}
+        </p>
+        <div className={styles.visual}>
+          <img src="/sfera-hero.png" alt="" />
+        </div>
+      </main>
+    </div>
   );
 }

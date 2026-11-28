@@ -24,9 +24,9 @@
 .title {
   margin: 48px 0 0;
   font-size: clamp(48px, 10vw, 88px);
-  font-weight: var(--text-display-weight);
+  font-weight: var(--text-h1-weight);
   line-height: 0.96;
-  letter-spacing: var(--text-display-tracking);
+  letter-spacing: var(--text-h1-tracking);
 }
 
 .lead {
