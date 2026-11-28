@@ -47,7 +47,10 @@ export function Home() {
           ))}
         </p>
         <div className={styles.visual}>
-          <img src="/sfera-hero.png" alt="" />
+          <picture>
+            <source media="(max-width: 1023px)" srcSet="/sfera-hero-mobile.png" width={738} height={488} />
+            <img src="/sfera-hero.png" alt="" width={2784} height={936} />
+          </picture>
         </div>
       </main>
     </div>

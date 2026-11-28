@@ -85,7 +85,8 @@
 .visual {
   margin-top: var(--space-visual-mobile);
   width: 100%;
-  height: var(--visual-h-mobile);
+  height: auto;
+  aspect-ratio: var(--visual-mobile-ratio);
   overflow: hidden;
 }
 
@@ -128,7 +129,7 @@
     grid-column: 2;
     grid-row: 1;
     align-self: start;
-    margin-top: calc(var(--space-social) + 20px);
+    margin-top: var(--space-social);
   }
 
   .tags {
@@ -147,5 +148,6 @@
     align-self: end;
     margin: 0;
     height: var(--visual-h);
+    aspect-ratio: auto;
   }
 }
