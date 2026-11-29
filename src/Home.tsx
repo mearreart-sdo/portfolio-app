@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import { Header } from "portfolio-kit";
+import { asset } from "./asset";
 import "./home.css";
 
 const navLinks = [
@@ -103,7 +104,7 @@ export function Home() {
 
   return (
     <div className="home-page">
-      <Header markSrc="/logo.png" name="I K" links={navLinks} homeHref="/" />
+      <Header markSrc={asset("logo.png")} name="I K" links={navLinks} homeHref={import.meta.env.BASE_URL} />
       <main className="home-stage">
         <div className="home-title">
           <h1 className="text-h1">
@@ -118,7 +119,7 @@ export function Home() {
           </h1>
         </div>
         <div className="home-social">
-          <img className="home-arrow" src="/arrow.png" width={76} height={68} alt="" />
+          <img className="home-arrow" src={asset("arrow.png")} width={76} height={68} alt="" />
           <div className="home-links">
             {socialLinks.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
@@ -137,8 +138,8 @@ export function Home() {
         </p>
         <div className="home-visual">
           <picture>
-            <source media="(max-width: 1023px)" srcSet="/sfera-hero-mobile.png" width={738} height={488} />
-            <img src="/sfera-hero.png" alt="" width={2784} height={936} />
+            <source media="(max-width: 1023px)" srcSet={asset("sfera-hero-mobile.png")} width={738} height={488} />
+            <img src={asset("sfera-hero.png")} alt="" width={2784} height={936} />
           </picture>
         </div>
       </main>

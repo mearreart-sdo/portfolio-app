@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { passwordMatches, setAuthed } from "./auth";
+import { asset } from "./asset";
 import styles from "./Login.module.css";
 
 type LoginProps = {
@@ -24,7 +25,7 @@ export function Login({ onSuccess }: LoginProps) {
 
   return (
     <main className={styles.login}>
-      <img className={styles.logo} src="/logo.png" width={62} height={62} alt="" />
+      <img className={styles.logo} src={asset("logo.png")} width={62} height={62} alt="" />
       <h1 className={styles.title}>Портфолио</h1>
       <p className={styles.lead}>Введите пароль, чтобы открыть материалы</p>
       <form className={styles.form} onSubmit={onSubmit} autoComplete="off">
