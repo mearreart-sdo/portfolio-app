@@ -86,7 +86,7 @@ body.is-mode-project .project-panel > div {
 }
 
 .project-arrive-head header > div:last-child {
-  opacity: calc(0.35 + var(--arrive-head) * 0.65);
+  opacity: var(--arrive-rest);
 }
 
 .project-panel [data-project="block"],

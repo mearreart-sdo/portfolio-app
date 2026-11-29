@@ -180,7 +180,6 @@ export function useSiteShell({
       progress = 1;
       paintChrome(1);
       setProjectMode(true);
-      setHeaderHidden(false);
       requestAnimationFrame(() => dockToProject());
     };
     const settleHome = () => {
@@ -244,8 +243,6 @@ export function useSiteShell({
       if (!pinned && !docked && progress > 0 && progress < 1) lockRide();
       body.classList.toggle("is-transitioning", progress > 0.01 && progress < 0.99);
       if (progress <= 0.02) setHeaderHidden(false);
-      else if (progress > prev + 0.01) setHeaderHidden(true);
-      else if (progress < prev - 0.01) setHeaderHidden(false);
       kick();
     };
     const clearIntro = () => {
