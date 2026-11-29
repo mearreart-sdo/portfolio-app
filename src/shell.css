@@ -1,0 +1,232 @@
+html:has(body.site-shell),
+body.site-shell {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.site-shell #root,
+.site-shell {
+  height: 100%;
+}
+
+.shell {
+  --leave-up: 0;
+  --leave-social: 0;
+  --arrive-head: 0;
+  --arrive-rest: 0;
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.site-shell .home-title,
+.site-shell .home-tags {
+  opacity: calc(1 - var(--leave-up));
+  filter: blur(calc(var(--leave-up) * 4px));
+  will-change: opacity, transform, filter;
+}
+
+.site-shell .home-title {
+  transform: translate3d(0, calc(var(--leave-up) * -56px), 0);
+}
+
+.site-shell .home-tags {
+  transform: translate3d(0, calc(var(--leave-up) * -48px), 0);
+}
+
+.site-shell .home-social {
+  opacity: calc(1 - var(--leave-social));
+  transform: translate3d(calc(var(--leave-social) * 72px), 0, 0);
+  will-change: opacity, transform;
+}
+
+body.is-mode-project .home-stage {
+  pointer-events: none;
+}
+
+.project-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.project-panel > div {
+  background: transparent;
+  min-height: 0;
+}
+
+body.is-mode-project .project-panel {
+  background: var(--color-bg);
+  pointer-events: auto;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+
+body.is-mode-project .project-panel > div {
+  background: var(--color-bg);
+}
+
+.project-arrive-head {
+  opacity: var(--arrive-head);
+  transform: translate3d(0, calc((1 - var(--arrive-head)) * 36px), 0);
+  filter: blur(calc((1 - var(--arrive-head)) * 4px));
+  will-change: opacity, transform, filter;
+}
+
+.project-arrive-head header > div:last-child {
+  opacity: calc(0.35 + var(--arrive-head) * 0.65);
+}
+
+.project-panel [data-project="block"],
+.project-panel [data-project="shot"],
+.project-panel [data-project="quote"] {
+  opacity: var(--arrive-rest);
+  transform: translate3d(0, calc((1 - var(--arrive-rest)) * 24px), 0);
+  will-change: opacity, transform;
+}
+
+.project-hero-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--visual-mobile-ratio);
+  flex-shrink: 0;
+}
+
+.shared-visual {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width, height;
+  backface-visibility: hidden;
+}
+
+.shared-visual.is-docked {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+.shared-visual picture,
+.shared-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shared-visual img {
+  object-fit: cover;
+  object-position: center;
+}
+
+body.is-mode-project .shared-visual {
+  z-index: 40;
+}
+
+body.is-transitioning {
+  cursor: progress;
+}
+
+@media (min-width: 1024px) {
+  .site-shell header {
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.is-header-hidden .site-shell header {
+    transform: translate3d(0, calc(-100% - 1px), 0);
+  }
+
+  .project-hero-slot {
+    aspect-ratio: 2784 / 936;
+  }
+}
+
+@media (max-width: 1023px) {
+  html:has(body.site-shell),
+  body.site-shell {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  body.site-shell.is-mode-home .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  body.site-shell.is-mode-project,
+  body.site-shell.is-mode-project #root,
+  body.site-shell.is-mode-project .site-shell {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body.site-shell.is-mode-project .shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .home-title,
+  .site-shell .home-tags,
+  .site-shell .home-social,
+  .project-arrive-head,
+  .project-panel [data-project="block"],
+  .project-panel [data-project="shot"],
+  .project-panel [data-project="quote"] {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  body.is-mode-home .home-title,
+  body.is-mode-home .home-tags,
+  body.is-mode-home .home-social {
+    opacity: 1 !important;
+  }
+
+  body.is-mode-project .home-title,
+  body.is-mode-project .home-tags,
+  body.is-mode-project .home-social {
+    opacity: 0 !important;
+  }
+
+  body.is-mode-home .project-arrive-head,
+  body.is-mode-home .project-panel [data-project="block"],
+  body.is-mode-home .project-panel [data-project="shot"],
+  body.is-mode-home .project-panel [data-project="quote"] {
+    opacity: 0 !important;
+  }
+
+  body.is-mode-project .project-arrive-head,
+  body.is-mode-project .project-panel [data-project="block"],
+  body.is-mode-project .project-panel [data-project="shot"],
+  body.is-mode-project .project-panel [data-project="quote"] {
+    opacity: 1 !important;
+  }
+
+  .site-shell header {
+    transition: none;
+  }
+}

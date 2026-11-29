@@ -20,7 +20,7 @@ html.is-home-intro .text-h1 > span,
 html.is-home-intro .home-links,
 html.is-home-intro .home-arrow,
 html.is-home-intro .home-tags,
-html.is-home-intro .home-visual {
+html.is-home-intro .shared-visual {
   opacity: 0;
 }
 
@@ -69,7 +69,7 @@ html.is-home-intro.is-home-intro-play .home-arrow {
   animation-delay: 2080ms;
 }
 
-html.is-home-intro.is-home-intro-play .home-visual {
+html.is-home-intro.is-home-intro-play .shared-visual {
   animation: home-intro-from-bottom 980ms cubic-bezier(0.25, 0.08, 0.25, 1) 1960ms both;
 }
 
@@ -166,7 +166,7 @@ html.is-home-intro-play .home-intro-mark img {
   html.is-home-intro .home-links,
   html.is-home-intro .home-arrow,
   html.is-home-intro .home-tags,
-  html.is-home-intro .home-visual {
+  html.is-home-intro .shared-visual {
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { isAuthed } from "./auth";
-import { Home } from "./Home";
+import { Site } from "./Site";
 import { Login } from "./Login";
 
 export function App() {
@@ -10,5 +10,5 @@ export function App() {
     return <Login onSuccess={() => setAuthedState(true)} />;
   }
 
-  return <Home />;
+  return <Site />;
 }

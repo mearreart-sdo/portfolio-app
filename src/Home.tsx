@@ -1,12 +1,6 @@
-import { useLayoutEffect } from "react";
-import { Header } from "portfolio-kit";
+import { useLayoutEffect, type RefObject } from "react";
 import { asset } from "./asset";
 import "./home.css";
-
-const navLinks = [
-  { href: "#projects", label: "Проекты" },
-  { href: "#about", label: "Обо мне" },
-];
 
 const socialLinks = [
   { href: "https://t.me/", label: "telegram" },
@@ -85,8 +79,9 @@ function playHomeIntro() {
   window.setTimeout(finish, 4500);
 }
 
-function useHomeIntro() {
+export function useHomeIntro(enabled: boolean) {
   useLayoutEffect(() => {
+    if (!enabled) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
     document.documentElement.classList.add("is-home-intro");
@@ -96,53 +91,47 @@ function useHomeIntro() {
       document.querySelector(".home-intro-mark")?.remove();
       document.documentElement.classList.remove("is-home-intro", "is-home-intro-play");
     };
-  }, []);
+  }, [enabled]);
 }
 
-export function Home() {
-  useHomeIntro();
-
+export function HomeStage({
+  stageRef,
+  slotRef,
+}: {
+  stageRef: RefObject<HTMLElement | null>;
+  slotRef: RefObject<HTMLDivElement | null>;
+}) {
   return (
-    <div className="home-page">
-      <Header markSrc={asset("logo.png")} name="I K" links={navLinks} homeHref={import.meta.env.BASE_URL} />
-      <main className="home-stage">
-        <div className="home-title">
-          <h1 className="text-h1">
-            {titleLines.map((line, index) => (
-              <span key={line}>
-                {line}
-                {index === titleLines.length - 1 ? (
-                  <span className="text-h1-dot" aria-hidden="true" />
-                ) : null}
-              </span>
-            ))}
-          </h1>
-        </div>
-        <div className="home-social">
-          <img className="home-arrow" src={asset("arrow.png")} width={76} height={68} alt="" />
-          <div className="home-links">
-            {socialLinks.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-        <p className="home-tags">
-          {tags.map((tag, index) => (
-            <span key={tag}>
-              {index > 0 ? <span className="home-sep">•</span> : null}
-              {tag}
+    <section className="home-stage" data-home-stage aria-label="Старт" ref={stageRef}>
+      <div className="home-title">
+        <h1 className="text-h1">
+          {titleLines.map((line, index) => (
+            <span key={line}>
+              {line}
+              {index === titleLines.length - 1 ? <span className="text-h1-dot" aria-hidden="true" /> : null}
             </span>
           ))}
-        </p>
-        <div className="home-visual">
-          <picture>
-            <source media="(max-width: 1023px)" srcSet={asset("sfera-hero-mobile.png")} width={738} height={488} />
-            <img src={asset("sfera-hero.png")} alt="" width={2784} height={936} />
-          </picture>
+        </h1>
+      </div>
+      <div className="home-social">
+        <img className="home-arrow" src={asset("arrow.png")} width={76} height={68} alt="" />
+        <div className="home-links">
+          {socialLinks.map((link) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
         </div>
-      </main>
-    </div>
+      </div>
+      <p className="home-tags">
+        {tags.map((tag, index) => (
+          <span key={tag}>
+            {index > 0 ? <span className="home-sep">•</span> : null}
+            {tag}
+          </span>
+        ))}
+      </p>
+      <div className="home-visual" data-slot-home ref={slotRef} aria-hidden="true" />
+    </section>
   );
 }
