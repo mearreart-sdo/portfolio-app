@@ -26,7 +26,8 @@ export function Site() {
     slotHomeRef,
     slotProjectRef,
     projectRef,
-    coverSrc: sferaCover.src,
+    // Full-res file synced from portfolio-kit/src/assets/sfera-cover.jpg
+    coverSrc: asset(sferaCover.fileName),
     coverWidth: sferaCover.width,
     coverHeight: sferaCover.height,
   });
