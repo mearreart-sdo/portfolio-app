@@ -8,8 +8,9 @@ type ShellRefs = {
   slotHomeRef: RefObject<HTMLDivElement | null>;
   slotProjectRef: RefObject<HTMLDivElement | null>;
   projectRef: RefObject<HTMLElement | null>;
-  desktopSrc: string;
-  mobileSrc: string;
+  coverSrc: string;
+  coverWidth: number;
+  coverHeight: number;
 };
 
 const HASH = "#sfera";
@@ -22,8 +23,9 @@ export function useSiteShell({
   slotHomeRef,
   slotProjectRef,
   projectRef,
-  desktopSrc,
-  mobileSrc,
+  coverSrc,
+  coverWidth,
+  coverHeight,
 }: ShellRefs) {
   useLayoutEffect(() => {
     const shell = shellRef.current;
@@ -40,19 +42,12 @@ export function useSiteShell({
     const shared = document.createElement("figure");
     shared.className = "shared-visual";
     shared.setAttribute("data-shared-visual", "");
-    const picture = document.createElement("picture");
-    const source = document.createElement("source");
-    source.media = "(max-width: 1023px)";
-    source.srcset = mobileSrc;
-    source.width = 738;
-    source.height = 488;
     const img = document.createElement("img");
-    img.src = desktopSrc;
+    img.src = coverSrc;
     img.alt = "";
-    img.width = 2784;
-    img.height = 936;
-    picture.append(source, img);
-    shared.append(picture);
+    img.width = coverWidth;
+    img.height = coverHeight;
+    shared.append(img);
     const undockShared = () => {
       shared.classList.remove("is-docked");
       if (shared.parentElement !== body) body.appendChild(shared);
@@ -476,5 +471,5 @@ export function useSiteShell({
       shared.remove();
       body.classList.remove("site-shell", "is-mode-home", "is-mode-project", "is-transitioning", "is-header-hidden");
     };
-  }, [desktopSrc, homeRef, mobileSrc, projectRef, shellRef, slotHomeRef, slotProjectRef]);
+  }, [coverHeight, coverSrc, coverWidth, homeRef, projectRef, shellRef, slotHomeRef, slotProjectRef]);
 }

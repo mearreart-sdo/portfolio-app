@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Header, ProjectPage } from "portfolio-kit";
+import { Header, ProjectPage, sferaCover } from "portfolio-kit";
 import { asset } from "./asset";
 import { HomeStage, useHomeIntro } from "./Home";
 import { ProjectCase } from "./ProjectCase";
@@ -26,8 +26,9 @@ export function Site() {
     slotHomeRef,
     slotProjectRef,
     projectRef,
-    desktopSrc: asset("sfera-hero.png"),
-    mobileSrc: asset("sfera-hero-mobile.png"),
+    coverSrc: sferaCover.src,
+    coverWidth: sferaCover.width,
+    coverHeight: sferaCover.height,
   });
 
   return (
