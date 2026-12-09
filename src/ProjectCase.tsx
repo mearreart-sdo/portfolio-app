@@ -31,6 +31,8 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
         </p>
       </ProjectBlock>
       <ProjectBlock label="Результат">
+        <p>Внедрена в работу Т1, ВТБ, Почта Банк, Почта России, Росгосстрах и VK Tech.</p>
+        <p>Дизайн-система закрывает 92% потребностей продуктов.</p>
         <p>Квартальный рост UMUX и CSAT + ~10%.</p>
       </ProjectBlock>
       <ProjectShot src={asset("sfera-home.png")} />
