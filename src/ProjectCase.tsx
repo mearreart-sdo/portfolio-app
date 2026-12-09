@@ -55,7 +55,7 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
         </p>
       </ProjectBlock>
       <ProjectShot src={asset("sfera/product.png")} />
-      <ProjectBlock label="Дизайн">
+      <ProjectBlock label="Дизайн-функция">
         <p>
           Контроль качества: ввели и настроили процессы дизайн-ревью, синхронизации и развитие
           дизайнеров продуктов.
@@ -66,28 +66,12 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
         </p>
       </ProjectBlock>
       <ProjectShot src={asset("sfera/tasks.png")} />
-      <ProjectBlock label="Информационные модули">
-        <p>
-          Имеют частичное отношение к навигации, так как позволяют снижать вложенность продуктов, деля
-          ее или на шаги или давая возможность что-то уточнить не уводя со сценария. Модули помогают
-          фокусироваться на действиях в текущий момент, но при этом мы можем легко вернуться к
-          основному сценарию работы.
-        </p>
-        <p>Их применение четко регламентировано:</p>
-        <ul>
-          <li>создание объекта;</li>
-          <li>редактирование объекта;</li>
-          <li>просмотр детализации без ухода со страницы.</li>
-        </ul>
-      </ProjectBlock>
-      <ProjectShot src={asset("sfera/modules.png")} />
       <ProjectQuote
         text="Важно сохранять ощущение дружелюбной и эмоциональной среды. Это позволяет дольше сохранять концентрацию при работе и допускать меньше ошибок."
         tags={["иконографика", "иллюстрация", "эмоциональная среда"]}
       />
       <ProjectShot src={asset("sfera/icons.png")} />
       <ProjectShot src={asset("sfera/emotion.png")} />
-      <ProjectShot src={asset("sfera/assets-ui.png")} />
       <ProjectBlock label="Следим за дизайном">
         <p>
           Оценкой удовлетворительности дизайна служат общие замеры UMUX и SCAT. На текущий момент
@@ -98,7 +82,6 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
           общий уровень удовлетворенности и декомпозиция оценки в пределах задаваемых вопросов.
         </p>
       </ProjectBlock>
-      <ProjectShot src={asset("sfera/patterns.png")} />
       <ProjectBlock label="Синхронизация">
         <p>
           Сфера — высоконагруженный В2В продукт, где работа может занимать до 50% времени. Во время
