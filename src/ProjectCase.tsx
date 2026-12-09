@@ -30,10 +30,6 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
         </p>
       </ProjectBlock>
       <ProjectBlock label="Результат">
-        <p>
-          Экосистема с едиными паттернами для 40+ продуктов, внедрённая в работу Т1, ВТБ, Почта Банк,
-          Почта России, Росгосстрах и VK Tech.
-        </p>
         <p>Квартальный рост UMUX и SCAT + ~10%.</p>
         <p>Дизайн-система, закрывающая 87% потребности продуктов.</p>
       </ProjectBlock>
