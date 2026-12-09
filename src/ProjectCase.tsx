@@ -25,13 +25,13 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
       <div className="project-hero-slot" data-project="hero" data-slot-project ref={slotRef} aria-hidden="true" />
       <ProjectBlock label="О проекте">
         <p>
-          Сфера — платформа производства ИТ-продуктов. Замещает Jira, Confluence, Bitbucket и другие
-          ушедшие продукты — для разработки и мониторинга систем и процессов.
+          Экосистема для производства ИТ-продуктов с единым пользовательским опытом. Стала актуальна
+          как замена ушедшим с рынка Jira, Confluence, Bitbucket, GitLab, Jenkins и TeamCity, где все
+          возможности собраны под одной крышей.
         </p>
       </ProjectBlock>
       <ProjectBlock label="Результат">
-        <p>Квартальный рост UMUX и SCAT + ~10%.</p>
-        <p>Дизайн-система, закрывающая 87% потребности продуктов.</p>
+        <p>Квартальный рост UMUX и CSAT + ~10%.</p>
       </ProjectBlock>
       <ProjectShot src={asset("sfera-home.png")} />
       <ProjectShot src={asset("sfera/modes.png")} />
