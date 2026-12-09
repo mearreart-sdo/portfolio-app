@@ -188,6 +188,17 @@ body.is-transitioning {
   }
 }
 
+.project-shot {
+  width: 100%;
+  margin: 0;
+}
+
+.project-shot video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .project-copy {
   display: flex;
   flex-direction: column;

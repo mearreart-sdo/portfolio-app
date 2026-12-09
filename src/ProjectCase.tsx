@@ -35,7 +35,9 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
         <p>Дизайн-система закрывает 92% потребностей продуктов.</p>
         <p>Квартальный рост UMUX и CSAT + ~10%.</p>
       </ProjectBlock>
-      <ProjectShot src={asset("sfera-home.png")} />
+      <figure className="project-shot" data-project="shot">
+        <video src={asset("Sf_main_2.mp4")} width={2784} height={1982} autoPlay muted loop playsInline />
+      </figure>
       <ProjectBlock label="Как работает">
         <p>
           Сфера спроектирована как единый продукт. Ставить задачи, смотреть базы знаний, работать с
