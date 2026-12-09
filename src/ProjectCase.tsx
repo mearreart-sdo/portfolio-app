@@ -57,6 +57,13 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
         </p>
       </ProjectBlock>
       <ProjectShot src={asset("sfera/product.png")} />
+      <ProjectShot src={asset("sfera/tasks.png")} />
+      <ProjectQuote
+        text="Важно сохранять ощущение дружелюбной и эмоциональной среды. Это позволяет дольше сохранять концентрацию при работе и допускать меньше ошибок."
+        tags={["иконографика", "иллюстрация", "эмоциональная среда"]}
+      />
+      <ProjectShot src={asset("sfera/icons.png")} />
+      <ProjectShot src={asset("sfera/emotion.png")} />
       <ProjectBlock label="Дизайн-функция">
         <p>
           Контроль качества: ввели и настроили процессы дизайн-ревью, синхронизации и развитие
@@ -67,13 +74,6 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
           выполняемой работы вырос в среднем на 10% за спринт, выросла и осведомлённость о паттернах.
         </p>
       </ProjectBlock>
-      <ProjectShot src={asset("sfera/tasks.png")} />
-      <ProjectQuote
-        text="Важно сохранять ощущение дружелюбной и эмоциональной среды. Это позволяет дольше сохранять концентрацию при работе и допускать меньше ошибок."
-        tags={["иконографика", "иллюстрация", "эмоциональная среда"]}
-      />
-      <ProjectShot src={asset("sfera/icons.png")} />
-      <ProjectShot src={asset("sfera/emotion.png")} />
       <section className="project-copy" data-project="block">
         <div>
           <p>
