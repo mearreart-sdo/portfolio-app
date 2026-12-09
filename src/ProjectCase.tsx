@@ -74,6 +74,7 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
           выполняемой работы вырос в среднем на 10% за спринт, выросла и осведомлённость о паттернах.
         </p>
       </ProjectBlock>
+      <ProjectShot src={asset("sfera/patterns-structure.png")} />
       <section className="project-copy" data-project="block">
         <div>
           <p>
@@ -86,7 +87,6 @@ export function ProjectCase({ slotRef }: { slotRef: RefObject<HTMLDivElement | n
           </p>
         </div>
       </section>
-      <ProjectShot src={asset("sfera/patterns-structure.png")} />
     </>
   );
 }
