@@ -2,13 +2,15 @@ import { useLayoutEffect, type RefObject } from "react";
 import { asset } from "./asset";
 import "./home.css";
 
-const socialLinks = [
+export const socialLinks = [
   { href: "https://t.me/", label: "telegram" },
   { href: "https://www.linkedin.com/", label: "linkedin" },
 ];
 
 const titleLines = ["Менеджмент", "Артдирекшн", "Дизайн"];
 const tags = ["brand", "UX/UI", "product design"];
+
+let homeIntroStarted = false;
 
 function playHomeIntro() {
   const root = document.documentElement;
@@ -81,7 +83,8 @@ function playHomeIntro() {
 
 export function useHomeIntro(enabled: boolean) {
   useLayoutEffect(() => {
-    if (!enabled) return;
+    if (!enabled || homeIntroStarted) return;
+    homeIntroStarted = true;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
     document.documentElement.classList.add("is-home-intro");
