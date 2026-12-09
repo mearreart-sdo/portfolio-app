@@ -136,7 +136,7 @@ body.is-mode-project .project-panel > div {
 
 .shared-visual img {
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
 }
 
 body.is-mode-project .shared-visual {
