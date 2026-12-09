@@ -131,7 +131,9 @@ export function HomeStage({
           </span>
         ))}
       </p>
-      <div className="home-visual" data-slot-home ref={slotRef} aria-hidden="true" />
+      <div className="home-visual-row">
+        <div className="home-visual" data-slot-home ref={slotRef} aria-hidden="true" />
+      </div>
     </section>
   );
 }
