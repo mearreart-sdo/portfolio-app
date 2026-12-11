@@ -136,7 +136,7 @@ body.is-mode-project .project-panel > div {
 
 .shared-visual img {
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
 }
 
 body.is-mode-project .shared-visual {
@@ -185,6 +185,57 @@ body.is-transitioning {
   body.site-shell.is-mode-project .shell {
     height: 100dvh;
     overflow: hidden;
+  }
+}
+
+.project-shot {
+  width: 100%;
+  margin: 0;
+}
+
+.project-shot video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.project-copy > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.project-copy p {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-h3-mobile-size);
+  font-weight: var(--text-h3-mobile-weight);
+  line-height: var(--text-h3-mobile-leading);
+  letter-spacing: var(--text-h3-mobile-tracking);
+}
+
+@media (min-width: 1024px) {
+  .project-copy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .project-copy > div {
+    grid-column: 2;
+  }
+
+  .project-copy p {
+    font-size: var(--text-h3-size);
+    font-weight: var(--text-h3-weight);
+    line-height: 1.25;
+    letter-spacing: var(--text-h3-tracking);
   }
 }
 

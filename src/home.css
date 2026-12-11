@@ -1,5 +1,10 @@
+.home-visual-row {
+  display: contents;
+}
+
 @media (min-width: 1024px) {
-  .home-visual {
+  .home-stage .home-visual {
+    height: 208px;
     aspect-ratio: auto;
   }
 }
